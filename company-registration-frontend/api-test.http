@@ -1,0 +1,114 @@
+### Company Registration System API Tests
+
+# Base URL
+@baseUrl = http://localhost:5211/api
+
+### 1. Register Company
+POST {{baseUrl}}/Company/signup
+Content-Type: application/json
+
+{
+  "arabicName": "شركة تجريبية",
+  "englishName": "Test Company",
+  "email": "test@company.com",
+  "phoneNumber": "+1234567890",
+  "websiteUrl": "https://www.testcompany.com"
+}
+
+### 2. Send OTP
+POST {{baseUrl}}/Auth/send-otp
+Content-Type: application/json
+
+"test@company.com"
+
+### 3. Validate OTP
+POST {{baseUrl}}/Auth/validate-otp
+Content-Type: application/json
+
+{
+  "email": "test@company.com",
+  "otpCode": "123456"
+}
+
+### 4. Set Password
+POST {{baseUrl}}/Auth/set-password
+Content-Type: application/json
+
+{
+  "email": "test@company.com",
+  "otpCode": "123456",
+  "newPassword": "TestPass123!",
+  "confirmPassword": "TestPass123!"
+}
+
+### 5. Login
+POST {{baseUrl}}/Auth/login
+Content-Type: application/json
+
+{
+  "email": "test@company.com",
+  "password": "TestPass123!"
+}
+
+### 6. Get Company Profile
+GET {{baseUrl}}/Profile/company
+Authorization: Bearer {{authToken}}
+
+### 7. Check Email Availability
+GET {{baseUrl}}/Company/by-email/test@company.com
+
+### 8. Logout
+POST {{baseUrl}}/Auth/logout
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+""
+
+### 9. Upload Company Logo
+POST {{baseUrl}}/File/upload-logo/1
+Authorization: Bearer {{authToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="logoFile"; filename="company-logo.png"
+Content-Type: image/png
+
+< ./company-logo.png
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 10. Get Company Logo
+GET {{baseUrl}}/File/logo/1
+
+### 11. Delete Company Logo
+DELETE {{baseUrl}}/File/delete-logo/1
+Authorization: Bearer {{authToken}}
+
+### 12. Get Company by ID
+GET {{baseUrl}}/Company/1
+
+### 13. Update Company
+PUT {{baseUrl}}/Company/1
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "arabicName": "شركة محدثة",
+  "englishName": "Updated Company",
+  "phoneNumber": "+9876543210",
+  "websiteUrl": "https://www.updatedcompany.com"
+}
+
+### 14. Deactivate Company
+POST {{baseUrl}}/Company/1/deactivate
+Authorization: Bearer {{authToken}}
+
+### 15. Activate Company
+POST {{baseUrl}}/Company/1/activate
+Authorization: Bearer {{authToken}}
+
+### 16. Get All Companies
+GET {{baseUrl}}/Company/all
+Authorization: Bearer {{authToken}}
+
+### Variables (for VS Code REST Client extension)
+@authToken = your_jwt_token_here 

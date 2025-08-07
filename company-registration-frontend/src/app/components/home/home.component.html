@@ -1,0 +1,72 @@
+<div class="home-container">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Loading your company profile...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !isLoading" class="error-container">
+    <div class="error-card">
+      <h2>Error</h2>
+      <p>{{ errorMessage }}</p>
+      <button (click)="logout()" class="btn btn-primary">Logout</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div *ngIf="!isLoading && !errorMessage" class="home-content">
+    <!-- Header -->
+    <header class="home-header">
+      <div class="header-content">
+        <div class="company-info">
+          <img
+            [src]="getCompanyLogo()"
+            [alt]="getCompanyName() + ' Logo'"
+            class="company-logo"
+            (error)="onImageError($event)"
+          />
+          <h1 class="company-name">{{ getCompanyName() }}</h1>
+        </div>
+        <button (click)="logout()" class="logout-btn">
+          <span class="logout-icon">🚪</span>
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="home-main">
+      <div class="welcome-card">
+        <div class="welcome-icon">👋</div>
+        <h2 class="welcome-title">Hello {{ getCompanyName() }}</h2>
+        <p class="welcome-message">
+          Welcome to your company dashboard. You have successfully logged in to
+          your account.
+        </p>
+
+        <!-- Company Details -->
+        <div class="company-details">
+          <div class="detail-item">
+            <span class="detail-label">Email:</span>
+            <span class="detail-value">{{ company?.email }}</span>
+          </div>
+          <div class="detail-item" *ngIf="company?.phoneNumber">
+            <span class="detail-label">Phone:</span>
+            <span class="detail-value">{{ company?.phoneNumber }}</span>
+          </div>
+          <div class="detail-item" *ngIf="company?.websiteUrl">
+            <span class="detail-label">Website:</span>
+            <a
+              [href]="company?.websiteUrl"
+              target="_blank"
+              class="detail-value link"
+            >
+              {{ company?.websiteUrl }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

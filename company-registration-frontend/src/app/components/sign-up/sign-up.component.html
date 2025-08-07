@@ -1,0 +1,143 @@
+<div class="signup-container">
+  <div class="signup-card">
+    <div class="signup-header">
+      <h1>Sign Up as a Company</h1>
+      <p>Create your company account to get started</p>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()" class="signup-form">
+      <!-- Company Arabic Name -->
+      <div class="form-group">
+        <label for="arabicName">Company Arabic Name *</label>
+        <input
+          type="text"
+          id="arabicName"
+          formControlName="arabicName"
+          class="form-control"
+          placeholder="اسم الشركة"
+          [class.is-invalid]="signUpForm.get('arabicName')?.invalid && signUpForm.get('arabicName')?.touched"
+        />
+        <div *ngIf="getErrorMessage('arabicName')" class="error-message">
+          {{ getErrorMessage('arabicName') }}
+        </div>
+      </div>
+
+      <!-- Company English Name -->
+      <div class="form-group">
+        <label for="englishName">Company English Name *</label>
+        <input
+          type="text"
+          id="englishName"
+          formControlName="englishName"
+          class="form-control"
+          placeholder="Company Name"
+          [class.is-invalid]="signUpForm.get('englishName')?.invalid && signUpForm.get('englishName')?.touched"
+        />
+        <div *ngIf="getErrorMessage('englishName')" class="error-message">
+          {{ getErrorMessage('englishName') }}
+        </div>
+      </div>
+
+      <!-- Email Address -->
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          class="form-control"
+          placeholder="company@example.com"
+          [class.is-invalid]="signUpForm.get('email')?.invalid && signUpForm.get('email')?.touched"
+        />
+        <div *ngIf="getErrorMessage('email')" class="error-message">
+          {{ getErrorMessage('email') }}
+        </div>
+      </div>
+
+      <!-- Phone Number -->
+      <div class="form-group">
+        <label for="phoneNumber">Phone Number (Optional)</label>
+        <input
+          type="tel"
+          id="phoneNumber"
+          formControlName="phoneNumber"
+          class="form-control"
+          placeholder="+1234567890"
+          [class.is-invalid]="signUpForm.get('phoneNumber')?.invalid && signUpForm.get('phoneNumber')?.touched"
+        />
+        <div *ngIf="getErrorMessage('phoneNumber')" class="error-message">
+          {{ getErrorMessage('phoneNumber') }}
+        </div>
+      </div>
+
+      <!-- Website URL -->
+      <div class="form-group">
+        <label for="websiteUrl">Website URL (Optional)</label>
+        <input
+          type="url"
+          id="websiteUrl"
+          formControlName="websiteUrl"
+          class="form-control"
+          placeholder="https://www.example.com"
+          [class.is-invalid]="signUpForm.get('websiteUrl')?.invalid && signUpForm.get('websiteUrl')?.touched"
+        />
+        <div *ngIf="getErrorMessage('websiteUrl')" class="error-message">
+          {{ getErrorMessage('websiteUrl') }}
+        </div>
+      </div>
+
+      <!-- Company Logo -->
+      <div class="form-group">
+        <label for="logoInput">Company Logo (Optional)</label>
+        <div class="logo-upload-container">
+          <input
+            type="file"
+            id="logoInput"
+            accept="image/*"
+            (change)="onLogoSelected($event)"
+            class="file-input"
+          />
+          <label for="logoInput" class="file-label">
+            <span class="upload-icon">📁</span>
+            Choose Logo File
+          </label>
+        </div>
+        
+        <!-- Logo Preview -->
+        <div *ngIf="logoPreview" class="logo-preview">
+          <img [src]="logoPreview" alt="Logo Preview" class="preview-image" />
+          <button type="button" (click)="removeLogo()" class="remove-logo-btn">
+            ✕ Remove
+          </button>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-group">
+        <button
+          type="submit"
+          [disabled]="isLoading || signUpForm.invalid"
+          class="btn btn-primary btn-block"
+        >
+          <span *ngIf="isLoading" class="spinner"></span>
+          {{ isLoading ? 'Signing Up...' : 'Sign Up' }}
+        </button>
+      </div>
+    </form>
+
+    <!-- Login Link -->
+    <div class="login-link">
+      <p>Already have an account? <a (click)="goToLogin()" class="link">Login here</a></p>
+    </div>
+  </div>
+</div>
